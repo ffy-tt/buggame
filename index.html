@@ -2,40 +2,46 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>手势杀虫小游戏</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>手势杀虫游戏</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://fastly.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 </head>
 <body>
-  <div class="container">
-    <h1>手势杀虫游戏</h1>
-    <div class="info-bar">
-      <div class="score-board">分数：<span id="score">0</span> / 30</div>
-      <div class="time-board">剩余时间：<span id="timer">300</span> 秒</div>
-    </div>
-    <div class="video-wrap">
-      <video id="video" autoplay playsinline muted></video>
-      <canvas id="gameCanvas"></canvas>
-    </div>
-    <div id="winModal" class="modal">
-      <div class="modal-box">
-        <h2>🎉 Congratulation 🎉</h2>
-        <p>你成功消灭30只害虫！</p>
-        <button onclick="restartGame()">再来一局</button>
-        <button onclick="closeGame()">结束游戏</button>
-      </div>
-    </div>
-    <div id="loseModal" class="modal">
-      <div class="modal-box">
-        <h2>💀 Insect control failed</h2>
-        <p id="loseReason">分数低于0，游戏结束！</p>
-        <button onclick="restartGame()">再来一局</button>
-        <button onclick="closeGame()">结束游戏</button>
+
+  <!-- 摄像头小窗（全局右上角，横构图） -->
+  <div id="cameraBox">
+    <video id="video" autoplay playsinline muted></video>
+  </div>
+  <canvas id="handCanvas"></canvas>
+
+  <!-- 地图选择页 -->
+  <div id="selectPage" class="page active">
+    <img id="selectMapImg" src="map1.jpg" alt="地图预览">
+    <div id="mapIndicator">地图一</div>
+    <div id="selectHint">食指向右滑切换地图，握拳确认进入关卡</div>
+  </div>
+
+  <!-- 游戏页 -->
+  <div id="gamePage" class="page">
+    <img id="gameBg" src="" alt="游戏背景">
+    <div id="scoreBoard">分数：0</div>
+    <canvas id="gameCanvas"></canvas>
+    <canvas id="cursorCanvas"></canvas>
+  </div>
+
+  <!-- 结果弹窗 -->
+  <div id="modal">
+    <div class="modalBox">
+      <div id="modalTitle"></div>
+      <div class="btnGroup">
+        <button id="backMapBtn">返回地图</button>
+        <button id="retryBtn">再来一次</button>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>
