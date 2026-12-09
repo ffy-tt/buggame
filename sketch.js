@@ -1,6 +1,6 @@
 // ========== 资源与基础状态 ==========
 const MAPS = [
-  { preview: "https://res.cloudinary.com/wrxwpknn/image/upload/v1796633607/map1.webp", bg: "https://res.cloudinary.com/wrxwpknn/image/upload/v1796632756/grass.webp", name: "地图一" },
+  { preview: "https://res.cloudinary.com/wrxwpknn/image/upload/v1796633607/map1.webp", bg: "https://res.cloudinary.com/wrxwpknn/image/upload/v1796742874/grass.webp", name: "地图一" },
   { preview: "https://res.cloudinary.com/wrxwpknn/image/upload/v1796632803/map2.webp", bg: "https://res.cloudinary.com/wrxwpknn/image/upload/v1796632770/jungle.webp", name: "地图二" }
 ];
 
